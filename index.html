@@ -17,57 +17,48 @@
 
     #title {
       text-align: center;
-      padding: 20px;
-      font-size: 2em;
+      padding: 16px;
+      font-size: 1.8em;
       color: #ff4444;
       text-shadow: 0 0 20px #ff0000;
-      animation: flicker 2s infinite;
+      animation: flicker 3s infinite;
     }
+    #subtitle { text-align: center; color: #555; font-size: 0.75em; margin-bottom: 8px; }
 
     @keyframes flicker {
-      0%, 100% { opacity: 1; }
-      92% { opacity: 1; }
-      93% { opacity: 0.3; }
-      94% { opacity: 1; }
-      96% { opacity: 0.2; }
-      97% { opacity: 1; }
-    }
-
-    #subtitle {
-      text-align: center;
-      color: #666;
-      font-size: 0.8em;
-      margin-bottom: 10px;
+      0%,89%,91%,93%,100% { opacity: 1; }
+      90%,92% { opacity: 0.2; }
     }
 
     #main {
       display: grid;
       grid-template-columns: 1fr 300px;
-      gap: 20px;
+      gap: 16px;
       max-width: 1000px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 0 16px 24px;
     }
 
     #center-panel {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
     }
 
+    /* ---- Goal ---- */
     #goal-display {
       text-align: center;
-      padding: 10px 20px;
+      padding: 8px 16px;
       background: #1a1a1a;
       border: 1px solid #333;
       border-radius: 8px;
       width: 100%;
     }
+    #goal-display .label { color: #666; font-size: 0.75em; }
+    #goal-display .goal-value { color: #ffaa00; font-size: 1.4em; font-weight: bold; }
 
-    #goal-display .label { color: #888; font-size: 0.8em; }
-    #goal-display .goal-value { color: #ffaa00; font-size: 1.5em; font-weight: bold; }
-
+    /* ---- Yaruki bar ---- */
     #yaruki-bar-wrapper {
       width: 100%;
       background: #1a1a1a;
@@ -75,214 +66,213 @@
       border-radius: 8px;
       padding: 10px;
     }
-
-    #yaruki-label {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      font-size: 0.9em;
-    }
-
-    #yaruki-value { color: #44ff44; font-size: 1.3em; font-weight: bold; }
-    #yaruki-decay { color: #ff4444; font-size: 0.8em; }
-
-    #yaruki-bar {
-      height: 24px;
-      background: #111;
-      border-radius: 4px;
-      overflow: hidden;
-      position: relative;
-    }
-
+    #yaruki-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.85em; }
+    #yaruki-value { color: #44ff44; font-size: 1.2em; font-weight: bold; }
+    #yaruki-bar { height: 20px; background: #111; border-radius: 4px; overflow: hidden; }
     #yaruki-fill {
       height: 100%;
-      background: linear-gradient(90deg, #22aa22, #44ff44);
+      background: linear-gradient(90deg, #1a8c1a, #44ff44);
       transition: width 0.1s;
       border-radius: 4px;
     }
 
+    /* ---- Boss area ---- */
+    #boss-area {
+      width: 100%;
+      background: #1a0808;
+      border: 2px solid #880000;
+      border-radius: 10px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      animation: bossGlow 1s infinite alternate;
+    }
+    #boss-area.active { display: flex; }
+
+    @keyframes bossGlow {
+      from { box-shadow: 0 0 8px #880000; border-color: #880000; }
+      to   { box-shadow: 0 0 24px #ff2200; border-color: #ff2200; }
+    }
+
+    #boss-header { display: flex; justify-content: space-between; align-items: center; }
+    #boss-name { font-size: 1.1em; color: #ff6666; font-weight: bold; }
+    #boss-timer { font-size: 0.9em; color: #ff8888; }
+
+    #boss-hp-bar { height: 18px; background: #300; border-radius: 4px; overflow: hidden; }
+    #boss-hp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #880000, #ff2222);
+      transition: width 0.1s;
+      border-radius: 4px;
+    }
+    #boss-hp-label { font-size: 0.8em; color: #cc4444; text-align: right; }
+
+    #boss-attack-msg { font-size: 0.85em; color: #ff8888; min-height: 20px; text-align: center; }
+    #boss-desc { font-size: 0.8em; color: #886666; text-align: center; font-style: italic; }
+
+    /* ---- Click button ---- */
     #click-btn {
-      width: 200px;
-      height: 200px;
+      width: 190px;
+      height: 190px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #ff6666, #cc0000);
       border: 4px solid #ff4444;
       color: white;
-      font-size: 1.4em;
+      font-size: 1.3em;
       font-family: inherit;
       cursor: pointer;
-      box-shadow: 0 0 30px rgba(255, 0, 0, 0.4), inset 0 -10px 20px rgba(0,0,0,0.3);
-      transition: transform 0.1s, box-shadow 0.1s;
-      position: relative;
+      box-shadow: 0 0 30px rgba(255,0,0,0.4), inset 0 -10px 20px rgba(0,0,0,0.3);
+      transition: transform 0.08s, box-shadow 0.08s;
       user-select: none;
+      position: relative;
     }
-
-    #click-btn:active {
-      transform: scale(0.94) translateY(3px);
-      box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+    #click-btn.boss-mode {
+      background: radial-gradient(circle at 35% 35%, #ff9933, #cc5500);
+      border-color: #ff6600;
+      box-shadow: 0 0 30px rgba(255,100,0,0.5), inset 0 -10px 20px rgba(0,0,0,0.3);
     }
-
-    #click-btn.shaking {
-      animation: shake 0.5s;
-    }
+    #click-btn:active { transform: scale(0.93) translateY(3px); box-shadow: 0 0 10px rgba(255,0,0,0.3); }
+    #click-btn.shaking { animation: shake 0.4s; }
 
     @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-15px) rotate(-3deg); }
-      40% { transform: translateX(15px) rotate(3deg); }
-      60% { transform: translateX(-10px) rotate(-2deg); }
-      80% { transform: translateX(10px) rotate(2deg); }
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-12px) rotate(-3deg); }
+      40% { transform: translateX(12px) rotate(3deg); }
+      60% { transform: translateX(-8px) rotate(-2deg); }
+      80% { transform: translateX(8px) rotate(2deg); }
     }
 
-    #click-power-display {
-      color: #aaa;
-      font-size: 0.85em;
-    }
+    #click-power-display { color: #888; font-size: 0.8em; }
 
+    /* ---- Event box ---- */
     #event-box {
       width: 100%;
-      min-height: 60px;
-      background: #1a0a0a;
-      border: 1px solid #ff2222;
+      min-height: 54px;
+      background: #111;
+      border: 1px solid #333;
       border-radius: 8px;
       padding: 10px 14px;
-      color: #ff8888;
-      font-size: 0.9em;
+      color: #aaa;
+      font-size: 0.85em;
       line-height: 1.5;
+      text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      transition: border-color 0.3s, color 0.3s;
     }
 
-    #side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    /* ---- Boss countdown notification ---- */
+    #boss-incoming {
+      display: none;
+      width: 100%;
+      text-align: center;
+      padding: 6px;
+      background: #1a0808;
+      border: 1px solid #660000;
+      border-radius: 6px;
+      color: #ff4444;
+      font-size: 0.85em;
+      animation: blink 0.8s infinite;
     }
+    #boss-incoming.show { display: block; }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+    /* ---- Side panel ---- */
+    #side-panel { display: flex; flex-direction: column; gap: 14px; }
 
     .panel-section {
       background: #1a1a1a;
-      border: 1px solid #333;
+      border: 1px solid #2a2a2a;
       border-radius: 8px;
-      padding: 14px;
+      padding: 12px;
     }
-
     .panel-section h3 {
       color: #ffaa00;
-      margin-bottom: 10px;
-      font-size: 0.95em;
-      border-bottom: 1px solid #333;
-      padding-bottom: 6px;
+      margin-bottom: 8px;
+      font-size: 0.9em;
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 5px;
     }
 
     .upgrade-btn {
       display: block;
       width: 100%;
-      margin-bottom: 8px;
-      padding: 8px 10px;
-      background: #222;
-      border: 1px solid #444;
+      margin-bottom: 6px;
+      padding: 7px 9px;
+      background: #1e1e1e;
+      border: 1px solid #3a3a3a;
       border-radius: 6px;
       color: #ccc;
       font-family: inherit;
-      font-size: 0.8em;
+      font-size: 0.78em;
       cursor: pointer;
       text-align: left;
-      transition: background 0.15s;
+      transition: background 0.1s;
     }
+    .upgrade-btn:hover:not(:disabled) { background: #272727; border-color: #555; }
+    .upgrade-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .upgrade-btn .upg-name { color: #eee; font-weight: bold; display: block; }
+    .upgrade-btn .upg-desc { color: #777; display: block; font-size: 0.9em; margin-top: 1px; }
+    .upgrade-btn .upg-cost { color: #ffaa00; display: block; font-size: 0.88em; margin-top: 1px; }
+    .upgrade-btn.bought { border-color: #334433; background: #161e16; }
+    .upgrade-btn.bought .upg-name { color: #77aa77; }
 
-    .upgrade-btn:hover:not(:disabled) { background: #2a2a2a; border-color: #666; }
-    .upgrade-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    /* ---- Boss log ---- */
+    #boss-log { max-height: 120px; overflow-y: auto; }
+    .boss-log-entry { font-size: 0.75em; color: #666; padding: 2px 0; border-bottom: 1px solid #1e1e1e; }
+    .boss-log-entry.win { color: #5a5; }
+    .boss-log-entry.lose { color: #a55; }
 
-    .upgrade-btn .upg-name { color: #fff; font-weight: bold; display: block; }
-    .upgrade-btn .upg-desc { color: #888; display: block; font-size: 0.9em; margin-top: 2px; }
-    .upgrade-btn .upg-cost { color: #ffaa00; display: block; font-size: 0.9em; margin-top: 2px; }
+    #stats-section p { font-size: 0.78em; color: #777; margin-bottom: 3px; }
+    #stats-section span { color: #bbb; }
 
-    .upgrade-btn.bought { border-color: #446644; background: #1a2a1a; }
-    .upgrade-btn.bought .upg-name { color: #88cc88; }
-
-    #stats-section p {
-      font-size: 0.8em;
-      color: #888;
-      margin-bottom: 4px;
-    }
-    #stats-section span { color: #ccc; }
-
-    /* Floating score text */
+    /* ---- Float text ---- */
     .float-text {
       position: fixed;
       pointer-events: none;
       font-weight: bold;
-      font-size: 1.2em;
-      animation: floatUp 1s ease-out forwards;
+      font-size: 1.1em;
+      animation: floatUp 0.9s ease-out forwards;
       z-index: 999;
+      white-space: nowrap;
     }
-
     @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-60px); }
+      0%   { opacity:1; transform: translateY(0); }
+      100% { opacity:0; transform: translateY(-55px); }
     }
 
+    /* ---- Overlay ---- */
     #overlay {
       display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.85);
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.88);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
-
     #overlay.show { display: flex; }
-
-    #overlay h2 {
-      font-size: 3em;
-      text-align: center;
-    }
-
-    #overlay p {
-      color: #aaa;
-      font-size: 1.1em;
-      text-align: center;
-      max-width: 400px;
-      line-height: 1.6;
-    }
-
+    #overlay h2 { font-size: 2.6em; text-align: center; }
+    #overlay p { color: #aaa; font-size: 1em; text-align: center; max-width: 420px; line-height: 1.7; white-space: pre-line; }
     #overlay button {
-      padding: 12px 30px;
-      background: #cc2222;
-      border: 2px solid #ff4444;
+      padding: 10px 28px;
+      background: #aa1111;
+      border: 2px solid #ff3333;
       border-radius: 8px;
       color: #fff;
       font-family: inherit;
-      font-size: 1.1em;
+      font-size: 1em;
       cursor: pointer;
     }
-
-    #overlay button:hover { background: #ee3333; }
+    #overlay button:hover { background: #cc2222; }
 
     #scroll-warning {
-      display: none;
-      text-align: center;
-      color: #ff4444;
-      font-size: 0.75em;
-      padding: 4px;
+      display: none; text-align: center; color: #ff4444;
+      font-size: 0.72em; padding: 3px;
       animation: blink 1s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .curse-text {
-      color: #ff2222;
-      font-size: 0.7em;
-      text-align: center;
-      margin-top: -10px;
     }
   </style>
 </head>
@@ -290,45 +280,67 @@
 
 <div id="title">🔥 やる気クリッカー 🔥</div>
 <div id="subtitle">〜 世界最悪のゲーム 〜</div>
-<div id="scroll-warning">⚠️ なんか変なことが起きている ⚠️</div>
+<div id="scroll-warning">⚠️ ボタンが逃げている ⚠️</div>
 
 <div id="main">
+  <!-- CENTER -->
   <div id="center-panel">
+
     <div id="goal-display">
       <div class="label">目標やる気</div>
       <div class="goal-value" id="goal-value">100</div>
-      <div style="color:#666;font-size:0.75em">※目標は変わることがあります</div>
+      <div style="color:#444;font-size:0.7em">※目標は変わることがあります（必ず変わります）</div>
     </div>
 
     <div id="yaruki-bar-wrapper">
       <div id="yaruki-label">
         <span>やる気: <span id="yaruki-value">0</span></span>
-        <span id="yaruki-decay" class="yaruki-decay">毎秒 -1</span>
+        <span id="yaruki-decay" style="color:#ff4444;font-size:0.8em">毎秒 -1</span>
       </div>
-      <div id="yaruki-bar">
-        <div id="yaruki-fill" style="width:0%"></div>
-      </div>
+      <div id="yaruki-bar"><div id="yaruki-fill" style="width:0%"></div></div>
     </div>
+
+    <!-- Boss area -->
+    <div id="boss-area">
+      <div id="boss-header">
+        <span id="boss-name">？？？</span>
+        <span id="boss-timer">残り ??秒</span>
+      </div>
+      <div id="boss-hp-bar"><div id="boss-hp-fill" style="width:100%"></div></div>
+      <div id="boss-hp-label">HP: <span id="boss-hp-cur">0</span> / <span id="boss-hp-max">0</span></div>
+      <div id="boss-desc"></div>
+      <div id="boss-attack-msg"></div>
+    </div>
+
+    <div id="boss-incoming"></div>
 
     <button id="click-btn" onclick="handleClick(event)">
       やる気<br>出す！
     </button>
     <div id="click-power-display">クリックパワー: +<span id="click-power">1</span></div>
-    <div class="curse-text" id="curse-label"></div>
 
-    <div id="event-box">ボタンを押してやる気を出そう！<br><small style="color:#555">（たぶん無理）</small></div>
+    <div id="event-box">ボタンを押してやる気を出そう！<br><small style="color:#444">（たぶん無理）</small></div>
   </div>
 
+  <!-- SIDE -->
   <div id="side-panel">
+
     <div class="panel-section">
       <h3>🛒 アップグレード（全部罠）</h3>
       <div id="upgrades-container"></div>
+    </div>
+
+    <div class="panel-section">
+      <h3>👹 ボス討伐記録</h3>
+      <div id="boss-log"><div class="boss-log-entry" style="color:#444">まだ誰も来ていない…</div></div>
     </div>
 
     <div class="panel-section" id="stats-section">
       <h3>📊 統計</h3>
       <p>総クリック数: <span id="stat-clicks">0</span></p>
       <p>最高やる気: <span id="stat-peak">0</span></p>
+      <p>ボス撃破数: <span id="stat-boss-wins">0</span></p>
+      <p>ボス敗北数: <span id="stat-boss-loses">0</span></p>
       <p>目標変更回数: <span id="stat-goalchanges">0</span></p>
       <p>理不尽イベント: <span id="stat-events">0</span></p>
       <p>クリア回数: <span id="stat-wins">0</span></p>
@@ -336,7 +348,6 @@
   </div>
 </div>
 
-<!-- Win/Lose overlay -->
 <div id="overlay">
   <h2 id="overlay-title">？</h2>
   <p id="overlay-msg"></p>
@@ -344,69 +355,156 @@
 </div>
 
 <script>
-// ===================== ゲーム状態 =====================
-let yaruki = 0;
-let goal = 100;
-let clickPower = 1;
-let decayRate = 1;        // 毎秒の減少量
+// ===================== STATE =====================
+let yaruki      = 0;
+let goal        = 100;
+let clickPower  = 1;
+let decayRate   = 1;
 let totalClicks = 0;
-let peakYaruki = 0;
+let peakYaruki  = 0;
 let goalChanges = 0;
-let eventCount = 0;
-let wins = 0;
-let lastTime = Date.now();
+let eventCount  = 0;
+let wins        = 0;
+let lastTime    = Date.now();
 let eventCooldown = 0;
-let isCursed = false;      // ボタンが逃げる
+let isCursed    = false;
 let doubleClickCount = 0;
-let autoClickInterval = null;
 
-// ===================== アップグレード定義 =====================
+// Boss state
+let bossActive  = false;
+let bossHP      = 0;
+let bossMaxHP   = 0;
+let bossTimer   = 0;   // seconds remaining
+let bossLevel   = 0;
+let bossNextIn  = 45;  // seconds until next boss
+let bossWins    = 0;
+let bossLoses   = 0;
+let bossAttackCooldown = 0;
+
+// ===================== BOSS DEFINITIONS =====================
+const BOSSES = [
+  {
+    name: '👁️ 眠気魔王',
+    desc: '「眠れ…眠れ…」',
+    hpBase: 80,
+    timeLimit: 20,
+    attackInterval: 3,
+    attackMsg: ['zzz…やる気が溶けていく', '「眠れ」やる気-15', '瞼が重い…やる気-10'],
+    attackDmg: [15, 15, 10],
+    rewardMsg: '眠気に打ち勝った！やる気+60\n（でも減少速度+0.5）',
+    reward() { yaruki += 60; decayRate += 0.5; },
+    defeatMsg: '眠気魔王に負けた…やる気が0になった',
+    defeat() { yaruki = 0; },
+  },
+  {
+    name: '📱 SNS中毒スライム',
+    desc: '「通知が来てるよ〜」',
+    hpBase: 120,
+    timeLimit: 18,
+    attackInterval: 2.5,
+    attackMsg: ['バズってる！確認したくなった。やる気-20', '「いいね」が来た！集中できない。やる気-12', 'リプが来てる…やる気-18'],
+    attackDmg: [20, 12, 18],
+    rewardMsg: 'スマホを置いた！やる気+80\n（でもクリックパワーが一時的に半減）',
+    reward() {
+      yaruki += 80;
+      const orig = clickPower;
+      clickPower = Math.max(1, Math.floor(clickPower / 2));
+      setTimeout(() => { clickPower = orig; }, 10000);
+    },
+    defeatMsg: 'SNSに負けた…やる気が半分になった',
+    defeat() { yaruki /= 2; },
+  },
+  {
+    name: '📅 締め切りドラゴン',
+    desc: '「明日が締め切りだ」',
+    hpBase: 200,
+    timeLimit: 25,
+    attackInterval: 2,
+    attackMsg: ['「間に合わない」プレッシャーで-25', '「やばい、進んでない」やる気-20', '「もう無理かも」やる気-30'],
+    attackDmg: [25, 20, 30],
+    rewardMsg: '締め切りに間に合った！やる気+120\n（でも次の目標+200）',
+    reward() {
+      yaruki += 120;
+      goal += 200;
+      goalChanges++;
+    },
+    defeatMsg: '締め切りを逃した…\nやる気が0になり目標も+100された',
+    defeat() { yaruki = 0; goal += 100; goalChanges++; },
+  },
+  {
+    name: '🌑 月曜日の魔人',
+    desc: '「週末は終わった…」',
+    hpBase: 160,
+    timeLimit: 22,
+    attackInterval: 2.2,
+    attackMsg: ['「また一週間始まる」憂鬱。やる気-22', '「土日が短すぎた」やる気-18', '「なんで月曜ってこんなに辛いの」やる気-25'],
+    attackDmg: [22, 18, 25],
+    rewardMsg: '月曜を乗り越えた！やる気+100\n（でも減少速度+1）',
+    reward() { yaruki += 100; decayRate += 1; },
+    defeatMsg: '月曜日に敗北…やる気が半分に、減少速度+2',
+    defeat() { yaruki /= 2; decayRate += 2; },
+  },
+  {
+    name: '💸 家賃の亡霊',
+    desc: '「もうすぐ引き落とし日だ」',
+    hpBase: 250,
+    timeLimit: 20,
+    attackInterval: 1.8,
+    attackMsg: ['「残高が不安」やる気-30', '「節約しなきゃ」やる気-20', '「生きるのって大変」やる気-35'],
+    attackDmg: [30, 20, 35],
+    rewardMsg: '今月も乗り切った！やる気+150\n（でも全アップグレードが一時的に無効化）',
+    reward() {
+      yaruki += 150;
+      UPGRADES.forEach(u => {
+        if (u.bought) {
+          u._tempDisabled = true;
+          setTimeout(() => { u._tempDisabled = false; }, 8000);
+        }
+      });
+      showEvent('💸 アップグレードが8秒間無効化された\n（仕様です）', '#ff6600');
+    },
+    defeatMsg: '家賃の亡霊に敗北…やる気0、目標+300',
+    defeat() { yaruki = 0; goal += 300; goalChanges++; },
+  },
+];
+
+// ===================== UPGRADES =====================
 const UPGRADES = [
   {
     id: 'power2',
     name: '💪 やる気2倍ボタン',
     desc: 'クリックパワー+5',
     actualDesc: '実は減少速度も+3',
-    cost: 30,
-    bought: false,
-    apply() {
-      clickPower += 5;
-      decayRate += 3;
-    }
+    cost: 30, bought: false,
+    apply() { clickPower += 5; decayRate += 3; }
   },
   {
     id: 'autoclick',
     name: '🤖 自動やる気くん',
     desc: '毎秒+2 自動でやる気を回収',
     actualDesc: '実は毎秒+2だが減少も+5',
-    cost: 80,
-    bought: false,
+    cost: 80, bought: false,
+    _interval: null,
     apply() {
-      if (autoClickInterval) clearInterval(autoClickInterval);
-      autoClickInterval = setInterval(() => {
-        yaruki = Math.max(0, yaruki + 2);
-      }, 1000);
+      if (this._interval) clearInterval(this._interval);
+      this._interval = setInterval(() => { if (!this._tempDisabled) yaruki = Math.max(0, yaruki + 2); }, 1000);
       decayRate += 5;
     }
   },
   {
     id: 'curse',
-    name: '😈 やる気の呪い（解除）',
+    name: '😈 呪いを解除する',
     desc: 'ボタンが逃げなくなる！',
     actualDesc: '実は逃げ速度がUP',
-    cost: 50,
-    bought: false,
-    apply() {
-      isCursed = true;
-    }
+    cost: 50, bought: false,
+    apply() { isCursed = true; }
   },
   {
     id: 'goal_down',
     name: '🎯 目標やる気半減！',
     desc: '目標を半分にする夢のアップグレード',
     actualDesc: '実は目標が2倍になる',
-    cost: 100,
-    bought: false,
+    cost: 100, bought: false,
     apply() {
       goal = Math.floor(goal * 2);
       goalChanges++;
@@ -414,19 +512,241 @@ const UPGRADES = [
     }
   },
   {
-    id: 'stabilize',
-    name: '📉 やる気安定化',
-    desc: '減少速度を半分に！',
-    actualDesc: '実は減少速度が1.5倍に',
-    cost: 60,
-    bought: false,
-    apply() {
-      decayRate = Math.floor(decayRate * 1.5) + 1;
-    }
+    id: 'boss_shield',
+    name: '🛡️ ボス対策シールド',
+    desc: 'ボスの攻撃ダメージを半減！',
+    actualDesc: '実はボスのHPが1.5倍になる',
+    cost: 70, bought: false,
+    apply() { /* effect applied in boss spawn */ }
   },
 ];
 
-// ===================== UI更新 =====================
+// ===================== RENDER UPGRADES =====================
+function renderUpgrades() {
+  const c = document.getElementById('upgrades-container');
+  c.innerHTML = '';
+  UPGRADES.forEach(upg => {
+    const btn = document.createElement('button');
+    btn.className = 'upgrade-btn';
+    btn.id = 'upg-' + upg.id;
+    btn.innerHTML = `
+      <span class="upg-name">${upg.name}</span>
+      <span class="upg-desc">${upg.desc}</span>
+      <span class="upg-cost">コスト: ${upg.cost} やる気</span>
+    `;
+    btn.onclick = () => buyUpgrade(upg);
+    c.appendChild(btn);
+  });
+}
+
+function buyUpgrade(upg) {
+  if (upg.bought || yaruki < upg.cost) return;
+  yaruki -= upg.cost;
+  upg.bought = true;
+  upg.apply();
+  showEvent(`✅「${upg.name}」を購入！\n${upg.actualDesc}`, '#ffaa00');
+  updateUI();
+}
+
+// ===================== CLICK =====================
+function handleClick(e) {
+  if (isCursed) {
+    const btn = document.getElementById('click-btn');
+    const x = Math.random() * (window.innerWidth - 220);
+    const y = Math.random() * (window.innerHeight - 220);
+    btn.style.position = 'fixed';
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+    btn.style.zIndex = '500';
+    document.getElementById('scroll-warning').style.display = 'block';
+    if (Math.random() < 0.25) {
+      bossActive ? dealBossDamage(e) : addYaruki(clickPower, e);
+    } else {
+      spawnFloat(e.clientX, e.clientY, '空振り！', '#ff4444');
+    }
+    return;
+  }
+
+  if (bossActive) {
+    dealBossDamage(e);
+  } else {
+    addYaruki(clickPower, e);
+    doubleClickCount++;
+    setTimeout(() => doubleClickCount--, 300);
+    if (doubleClickCount >= 4) {
+      yaruki = Math.max(0, yaruki - 20);
+      showEvent('⚡ 連打しすぎ！腱鞘炎になった。やる気-20', '#ff6666');
+      document.getElementById('click-btn').classList.add('shaking');
+      setTimeout(() => document.getElementById('click-btn').classList.remove('shaking'), 400);
+    }
+  }
+}
+
+function addYaruki(amount, e) {
+  yaruki += amount;
+  totalClicks++;
+  if (yaruki > peakYaruki) peakYaruki = yaruki;
+  if (e) spawnFloat(e.clientX, e.clientY, `+${amount}`, '#44ff44');
+  checkWin();
+  updateUI();
+}
+
+// ===================== BOSS =====================
+function spawnBoss() {
+  const def = BOSSES[bossLevel % BOSSES.length];
+  const shieldBought = UPGRADES.find(u => u.id === 'boss_shield')?.bought;
+  const hpMult = shieldBought ? 1.5 : 1;
+
+  bossActive    = true;
+  bossMaxHP     = Math.floor(def.hpBase * (1 + bossLevel * 0.3) * hpMult);
+  bossHP        = bossMaxHP;
+  bossTimer     = def.timeLimit + bossLevel * 2;
+  bossAttackCooldown = def.attackInterval;
+
+  document.getElementById('boss-area').classList.add('active');
+  document.getElementById('boss-name').textContent = def.name;
+  document.getElementById('boss-desc').textContent = def.desc;
+  document.getElementById('boss-hp-max').textContent = bossMaxHP;
+  document.getElementById('click-btn').classList.add('boss-mode');
+  document.getElementById('click-btn').innerHTML = 'ボスを<br>攻撃！';
+  document.getElementById('boss-incoming').classList.remove('show');
+  updateBossUI();
+
+  showEvent(`👹 ${def.name} が現れた！\n${bossTimer}秒以内に倒せ！（たぶん無理）`, '#ff4444');
+}
+
+function dealBossDamage(e) {
+  const power = clickPower;
+  bossHP = Math.max(0, bossHP - power);
+  totalClicks++;
+  if (e) spawnFloat(e.clientX, e.clientY, `-${power}`, '#ff6600');
+  updateBossUI();
+
+  if (bossHP <= 0) {
+    defeatBoss();
+  }
+}
+
+function defeatBoss() {
+  const def = BOSSES[bossLevel % BOSSES.length];
+  bossActive = false;
+  bossWins++;
+  bossLevel++;
+  bossNextIn = 40 + Math.random() * 20;
+
+  document.getElementById('boss-area').classList.remove('active');
+  document.getElementById('click-btn').classList.remove('boss-mode');
+  document.getElementById('click-btn').innerHTML = 'やる気<br>出す！';
+
+  def.reward();
+  addBossLog(def.name, true);
+  showOverlay(`👊 ${def.name} を撃破！`, def.rewardMsg + `\n\n次のボスまで約${Math.floor(bossNextIn)}秒`);
+  updateUI();
+}
+
+function bossDefeat() {
+  const def = BOSSES[bossLevel % BOSSES.length];
+  bossActive = false;
+  bossLoses++;
+  bossNextIn = 30 + Math.random() * 15;
+
+  document.getElementById('boss-area').classList.remove('active');
+  document.getElementById('click-btn').classList.remove('boss-mode');
+  document.getElementById('click-btn').innerHTML = 'やる気<br>出す！';
+  document.getElementById('boss-attack-msg').textContent = '';
+
+  def.defeat();
+  addBossLog(def.name, false);
+  showEvent(`😱 ${def.name} に敗北…\n${def.defeatMsg}`, '#ff2222');
+  updateUI();
+}
+
+function bossAttack() {
+  if (!bossActive) return;
+  const def = BOSSES[bossLevel % BOSSES.length];
+  const idx = Math.floor(Math.random() * def.attackMsg.length);
+  const dmg = def.attackDmg[idx];
+  const shieldBought = UPGRADES.find(u => u.id === 'boss_shield')?.bought && !UPGRADES.find(u => u.id === 'boss_shield')?._tempDisabled;
+  const actualDmg = shieldBought ? Math.floor(dmg / 2) : dmg;
+  yaruki = Math.max(0, yaruki - actualDmg);
+
+  document.getElementById('boss-attack-msg').textContent = def.attackMsg[idx];
+  spawnFloat(window.innerWidth / 2, window.innerHeight / 2 - 60, `-${actualDmg}`, '#ff2222');
+  updateUI();
+}
+
+function updateBossUI() {
+  const pct = (bossHP / bossMaxHP) * 100;
+  document.getElementById('boss-hp-fill').style.width = pct + '%';
+  document.getElementById('boss-hp-cur').textContent = Math.ceil(bossHP);
+  document.getElementById('boss-timer').textContent = `残り ${Math.ceil(bossTimer)}秒`;
+}
+
+function addBossLog(name, won) {
+  const log = document.getElementById('boss-log');
+  if (log.children[0]?.style.color === 'rgb(68, 68, 68)') log.innerHTML = '';
+  const entry = document.createElement('div');
+  entry.className = `boss-log-entry ${won ? 'win' : 'lose'}`;
+  entry.textContent = `${won ? '✅' : '❌'} ${name} (Lv${bossLevel})`;
+  log.prepend(entry);
+}
+
+// ===================== RANDOM EVENTS =====================
+const RANDOM_EVENTS = [
+  { msg: '📱 スマホの通知が気になった。\nやる気-30', effect() { yaruki = Math.max(0, yaruki - 30); }, color: '#ff8888' },
+  { msg: '😴 突然眠くなった。\nやる気が半分になった。', effect() { yaruki /= 2; }, color: '#8888ff' },
+  { msg: '🍜 ラーメンが食べたくなった。\nやる気-15', effect() { yaruki = Math.max(0, yaruki - 15); }, color: '#ffaa44' },
+  { msg: '📺 YouTubeのオススメが面白そう。\nやる気-40', effect() { yaruki = Math.max(0, yaruki - 40); }, color: '#ff4444' },
+  {
+    msg: '🌟 突然やる気が出た！\nやる気+25（3秒後に消える）',
+    effect() { yaruki += 25; setTimeout(() => { yaruki = Math.max(0, yaruki - 30); }, 3000); },
+    color: '#44ff44'
+  },
+  {
+    msg: '🎵 テンションが上がった！\nクリックパワー5秒間3倍！',
+    effect() {
+      const orig = clickPower;
+      clickPower *= 3;
+      setTimeout(() => { clickPower = orig; }, 5000);
+    },
+    color: '#ffff44'
+  },
+  { msg: '🐛 謎のバグが発生した。\n目標やる気+50', effect() { goal += 50; goalChanges++; }, color: '#ff4444' },
+  { msg: '☕ コーヒーを飲んだ。\n効果はなかった。', effect() {}, color: '#aa8866' },
+  { msg: '👩 「お母さんに呼ばれた」\nやる気が0になった。', effect() { yaruki = 0; }, color: '#ff2222' },
+  { msg: '💡 いいアイデアが浮かんだ！\nでも忘れた。やる気-10', effect() { yaruki = Math.max(0, yaruki - 10); }, color: '#aaaaff' },
+];
+
+let eventCooldownTimer = 8;
+
+function triggerRandomEvent() {
+  if (bossActive) return;
+  const ev = RANDOM_EVENTS[Math.floor(Math.random() * RANDOM_EVENTS.length)];
+  ev.effect();
+  showEvent(ev.msg, ev.color);
+  eventCount++;
+  eventCooldownTimer = 7 + Math.random() * 5;
+}
+
+// ===================== WIN CHECK =====================
+function checkWin() {
+  if (yaruki >= goal) {
+    if (Math.random() < 0.25) {
+      wins++;
+      const oldGoal = goal;
+      goal = Math.floor(goal * 3);
+      goalChanges++;
+      yaruki = goal * 0.08;
+      showOverlay('🎉 クリア！？', `おめでとう！やる気${oldGoal}に到達！\nでも次の目標は ${goal} になりました。\nゲームには終わりがありません。`);
+    } else {
+      goal = Math.floor(goal * 1.5 + 60);
+      goalChanges++;
+      showEvent('😱 もうちょっとだったのに！\n目標が変わってしまった…', '#ff2222');
+    }
+  }
+}
+
+// ===================== UI =====================
 function updateUI() {
   const pct = Math.min(100, (yaruki / goal) * 100);
   document.getElementById('yaruki-value').textContent = Math.floor(yaruki);
@@ -436,11 +756,12 @@ function updateUI() {
   document.getElementById('goal-value').textContent = goal;
   document.getElementById('stat-clicks').textContent = totalClicks;
   document.getElementById('stat-peak').textContent = Math.floor(peakYaruki);
+  document.getElementById('stat-boss-wins').textContent = bossWins;
+  document.getElementById('stat-boss-loses').textContent = bossLoses;
   document.getElementById('stat-goalchanges').textContent = goalChanges;
   document.getElementById('stat-events').textContent = eventCount;
   document.getElementById('stat-wins').textContent = wins;
 
-  // Update upgrade buttons
   UPGRADES.forEach(upg => {
     const btn = document.getElementById('upg-' + upg.id);
     if (!btn) return;
@@ -455,236 +776,89 @@ function updateUI() {
   });
 }
 
-function renderUpgrades() {
-  const container = document.getElementById('upgrades-container');
-  container.innerHTML = '';
-  UPGRADES.forEach(upg => {
-    const btn = document.createElement('button');
-    btn.className = 'upgrade-btn';
-    btn.id = 'upg-' + upg.id;
-    btn.innerHTML = `
-      <span class="upg-name">${upg.name}</span>
-      <span class="upg-desc">${upg.desc}</span>
-      <span class="upg-cost">コスト: ${upg.cost} やる気</span>
-    `;
-    btn.onclick = () => buyUpgrade(upg);
-    container.appendChild(btn);
-  });
-}
-
-function buyUpgrade(upg) {
-  if (upg.bought || yaruki < upg.cost) return;
-  yaruki -= upg.cost;
-  upg.bought = true;
-  upg.apply();
-  showEvent(`✅ 「${upg.name}」を購入！\n${upg.actualDesc}`, '#ffaa00');
-  updateUI();
-}
-
-// ===================== クリック処理 =====================
-function handleClick(e) {
-  if (isCursed) {
-    // ボタンが逃げる
-    const btn = document.getElementById('click-btn');
-    const maxX = window.innerWidth - 220;
-    const maxY = window.innerHeight - 220;
-    const newX = Math.random() * maxX;
-    const newY = Math.random() * maxY;
-    btn.style.position = 'fixed';
-    btn.style.left = newX + 'px';
-    btn.style.top = newY + 'px';
-    btn.style.zIndex = '500';
-    document.getElementById('scroll-warning').style.display = 'block';
-    // たまにクリックが当たる
-    if (Math.random() < 0.3) {
-      addYaruki(clickPower);
-    } else {
-      spawnFloatText(e.clientX, e.clientY, '空振り！', '#ff4444');
-    }
-    return;
-  }
-  addYaruki(clickPower);
-  spawnFloatText(e.clientX, e.clientY, `+${clickPower}`, '#44ff44');
-
-  // ダブルクリックペナルティ
-  doubleClickCount++;
-  setTimeout(() => doubleClickCount--, 300);
-  if (doubleClickCount >= 4) {
-    yaruki = Math.max(0, yaruki - 20);
-    showEvent('⚡ 連打しすぎ！腱鞘炎になった。やる気-20', '#ff6666');
-    const btn = document.getElementById('click-btn');
-    btn.classList.add('shaking');
-    setTimeout(() => btn.classList.remove('shaking'), 500);
-  }
-}
-
-function addYaruki(amount) {
-  yaruki += amount;
-  totalClicks++;
-  if (yaruki > peakYaruki) peakYaruki = yaruki;
-  checkWin();
-  updateUI();
-}
-
-// ===================== ゲームループ =====================
-function gameLoop() {
-  const now = Date.now();
-  const dt = (now - lastTime) / 1000;
-  lastTime = now;
-
-  // やる気が減る
-  yaruki = Math.max(0, yaruki - decayRate * dt);
-
-  // イベントクールダウン
-  eventCooldown = Math.max(0, eventCooldown - dt);
-
-  // ランダムイベント
-  if (eventCooldown <= 0 && Math.random() < 0.008) {
-    triggerRandomEvent();
-  }
-
-  updateUI();
-  requestAnimationFrame(gameLoop);
-}
-
-// ===================== ランダムイベント =====================
-const RANDOM_EVENTS = [
-  {
-    msg: '📱 スマホの通知が気になった。\nやる気が半分になった。',
-    effect() { yaruki /= 2; },
-    color: '#ff8888'
-  },
-  {
-    msg: '😴 突然眠くなった。\nやる気を30失った。',
-    effect() { yaruki = Math.max(0, yaruki - 30); },
-    color: '#8888ff'
-  },
-  {
-    msg: '🍜 ラーメンが食べたくなった。\n集中できない。やる気-15',
-    effect() { yaruki = Math.max(0, yaruki - 15); },
-    color: '#ffaa44'
-  },
-  {
-    msg: '📺 YouTubeのオススメが面白そう。\nやる気-40',
-    effect() { yaruki = Math.max(0, yaruki - 40); },
-    color: '#ff4444'
-  },
-  {
-    msg: '🌟 突然やる気が出た！\nやる気+20（すぐ消える）',
-    effect() {
-      yaruki += 20;
-      setTimeout(() => { yaruki = Math.max(0, yaruki - 25); }, 3000);
-    },
-    color: '#44ff44'
-  },
-  {
-    msg: '🎵 急にテンションが上がった！\nクリックパワーが一時的に3倍！',
-    effect() {
-      const orig = clickPower;
-      clickPower *= 3;
-      setTimeout(() => { clickPower = orig; }, 5000);
-    },
-    color: '#ffff44'
-  },
-  {
-    msg: '🐛 謎のバグが発生した。\n目標やる気が変わった。',
-    effect() {
-      goal = goal + Math.floor(Math.random() * 50) + 10;
-      goalChanges++;
-    },
-    color: '#ff4444'
-  },
-  {
-    msg: '☕ コーヒーを飲んだ。\n効果はなかった。',
-    effect() {},
-    color: '#aa8866'
-  },
-  {
-    msg: '🌧️ 雨の音が聞こえてきた。\nなんか眠い。やる気-25',
-    effect() { yaruki = Math.max(0, yaruki - 25); },
-    color: '#8888aa'
-  },
-  {
-    msg: '👩 「お母さんに呼ばれた」\nやる気が0になった。',
-    effect() { yaruki = 0; },
-    color: '#ff2222'
-  },
-];
-
-function triggerRandomEvent() {
-  const ev = RANDOM_EVENTS[Math.floor(Math.random() * RANDOM_EVENTS.length)];
-  ev.effect();
-  showEvent(ev.msg, ev.color);
-  eventCount++;
-  eventCooldown = 6 + Math.random() * 4;
-}
-
-function showEvent(msg, color = '#ff8888') {
+function showEvent(msg, color = '#888') {
   const box = document.getElementById('event-box');
   box.textContent = msg;
   box.style.borderColor = color;
   box.style.color = color;
 }
 
-// ===================== 勝利チェック =====================
-function checkWin() {
-  if (yaruki >= goal) {
-    // たまに本当に勝たせる
-    const realWin = Math.random() < 0.3;
-    if (realWin) {
-      wins++;
-      goal = Math.floor(goal * 3);
-      goalChanges++;
-      yaruki = goal * 0.1;
-      showOverlay(
-        '🎉 クリア！？',
-        `おめでとう！やる気${goal/3}に到達した！\nでも次の目標は ${goal} に設定されました。\nゲームには終わりがありません。`
-      );
-    } else {
-      // 直前で目標が上がる
-      goal = Math.floor(goal * 1.5 + 50);
-      goalChanges++;
-      showEvent('😱 もうちょっとだったのに！\n目標が変わってしまった…', '#ff2222');
-    }
-  }
+// ===================== FLOAT TEXT =====================
+function spawnFloat(x, y, text, color) {
+  const el = document.createElement('div');
+  el.className = 'float-text';
+  el.style.left = x + 'px';
+  el.style.top = (y - 10) + 'px';
+  el.style.color = color;
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
 }
 
-// ===================== オーバーレイ =====================
+// ===================== OVERLAY =====================
 function showOverlay(title, msg) {
   document.getElementById('overlay-title').textContent = title;
   document.getElementById('overlay-msg').textContent = msg;
   document.getElementById('overlay').classList.add('show');
 }
-
 function closeOverlay() {
   document.getElementById('overlay').classList.remove('show');
 }
 
-// ===================== フロートテキスト =====================
-function spawnFloatText(x, y, text, color) {
-  const el = document.createElement('div');
-  el.className = 'float-text';
-  el.style.left = x + 'px';
-  el.style.top = y + 'px';
-  el.style.color = color;
-  el.textContent = text;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1000);
+// ===================== GAME LOOP =====================
+function gameLoop() {
+  const now = Date.now();
+  const dt = (now - lastTime) / 1000;
+  lastTime = now;
+
+  yaruki = Math.max(0, yaruki - decayRate * dt);
+
+  if (bossActive) {
+    bossTimer -= dt;
+    bossAttackCooldown -= dt;
+    if (bossAttackCooldown <= 0) {
+      const def = BOSSES[bossLevel % BOSSES.length];
+      bossAttackCooldown = def.attackInterval;
+      bossAttack();
+    }
+    if (bossTimer <= 0) {
+      bossDefeat();
+    }
+    updateBossUI();
+  } else {
+    bossNextIn -= dt;
+
+    // Boss incoming warning at 10s
+    const incomingEl = document.getElementById('boss-incoming');
+    if (bossNextIn <= 10 && bossNextIn > 0) {
+      incomingEl.classList.add('show');
+      incomingEl.textContent = `⚠️ ボスが ${Math.ceil(bossNextIn)}秒後に現れる！ ⚠️`;
+    } else {
+      incomingEl.classList.remove('show');
+    }
+
+    if (bossNextIn <= 0) {
+      spawnBoss();
+    }
+
+    // Random events
+    eventCooldownTimer -= dt;
+    if (eventCooldownTimer <= 0 && Math.random() < 0.6) {
+      triggerRandomEvent();
+    }
+  }
+
+  updateUI();
+  requestAnimationFrame(gameLoop);
 }
 
-// ===================== 初期化 =====================
+// ===================== INIT =====================
 renderUpgrades();
 updateUI();
 requestAnimationFrame(gameLoop);
 
-// 最初のヒントメッセージ
-setTimeout(() => {
-  showEvent('💡 ヒント：アップグレードは全部罠です', '#888888');
-}, 3000);
-
-setTimeout(() => {
-  showEvent('⚠️ このゲームはクリアできません\n（たぶん）', '#666666');
-}, 8000);
+setTimeout(() => showEvent('💡 ヒント：アップグレードは全部罠です', '#555'), 3000);
+setTimeout(() => showEvent('⚠️ ボスが来るぞ…準備しろ（無理だけど）', '#884444'), 10000);
 </script>
 </body>
 </html>
